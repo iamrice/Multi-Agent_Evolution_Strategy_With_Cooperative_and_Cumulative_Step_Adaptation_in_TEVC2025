@@ -17,6 +17,17 @@ g++ -std=c++11 CCSA_DES_wsn.cpp ../Benchmarks/WSN_Benchmarks.cpp ../Benchmarks/B
 ```
 
 
+## Erratum (勘误)
+
+In the published paper, the values of the two step-size adaptation rates **r1** and **r2** were mistakenly swapped. The correct settings are the ones used in this repository:
+
+| Symbol in paper | Variable in code (`main/CCSA_DES.cpp`, `main/CCSA_DES_wsn.cpp`) | Value in paper (incorrect) | Correct value (used in code) |
+|---|---|---|---|
+| r1 | `local_rate` | 0.01 | **0.001** |
+| r2 | `rate` | 0.001 | **0.01** |
+
+All experimental results reported in the paper were obtained with the correct values above (i.e., r1 = 0.001, r2 = 0.01). Please refer to the code in this repository as the authoritative parameter configuration.
+
 ## Reference
 
 [T. -Y. Chen, W. -N. Chen, J. -K. Hao, Y. Wang and J. Zhang, "Multiagent Evolution Strategy With Cooperative and Cumulative Step Adaptation for Black-Box Distributed Optimization," in IEEE Transactions on Evolutionary Computation, vol. 29, no. 6, pp. 2819-2833, Dec. 2025, doi: 10.1109/TEVC.2025.3525713.](https://ieeexplore.ieee.org/document/10824905)
