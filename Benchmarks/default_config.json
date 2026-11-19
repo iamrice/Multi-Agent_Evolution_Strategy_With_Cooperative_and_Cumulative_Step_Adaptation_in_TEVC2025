@@ -49,20 +49,6 @@
             "upper_bound": 100,
             "lower_bound": -100, 
             "funcClass":2,
-            "base_function":"griewank",
-            "if_rotate":true,
-			"heterogeneous":false,
-            "weight":100,
-            "opt":0,
-            "if_shift":true
-        },
-        "F5":{
-            "node_num":20,
-            "dimension":100,
-			"conforming":false,
-            "upper_bound": 100,
-            "lower_bound": -100, 
-            "funcClass":2,
             "base_function":["elliptic","schwefel"],
             "if_rotate":true,
 			"heterogeneous":true,
@@ -70,7 +56,7 @@
             "opt":0,
             "if_shift":true
         },
-        "F6":{
+        "F5":{
             "node_num":20,
             "dimension":100,
 			"conforming":false,
@@ -84,7 +70,7 @@
             "opt":0,
             "if_shift":true
         },
-        "F7":{
+        "F6":{
             "node_num":20,
             "dimension":100,
 			"conforming":false,
@@ -98,7 +84,7 @@
             "opt":0,
             "if_shift":true
         },
-        "F8":{
+        "F7":{
             "node_num":20,
             "dimension":100,
 			"conforming":false,
@@ -112,7 +98,7 @@
             "opt":0,
             "if_shift":true
         },
-        "F9":{
+        "F8":{
             "node_num":20,
             "dimension":100,
 			"conforming":false,
@@ -126,7 +112,7 @@
             "opt":0,
             "if_shift":true
         },
-        "F10":{
+        "F9":{
             "node_num":20,
             "dimension":100,
 			"conforming":false,

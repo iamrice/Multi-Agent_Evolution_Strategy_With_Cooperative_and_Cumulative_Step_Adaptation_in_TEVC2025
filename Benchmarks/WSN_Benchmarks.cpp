@@ -5,6 +5,7 @@
 #include<cstdio>
 #include<cmath>
 #include<algorithm>
+#include<random>
 #include "../Benchmarks/WSN_Benchmarks.h"
 #include "../Benchmarks/Benchmarks.h"
 using namespace std;

@@ -1,4 +1,10 @@
 
+## Requirements
+
+- A C++11 compiler (g++ or clang++)
+- [Eigen 3](https://eigen.tuxfamily.org/) (header-only). Make sure the Eigen headers are on the include path, e.g. add `-I /path/to/eigen3` to the compile commands below.
+- [nlohmann/json](https://github.com/nlohmann/json) is bundled in `./util/json.hpp`; no extra installation is needed.
+
 ## Usage
 
 When test on benchmark functions：
