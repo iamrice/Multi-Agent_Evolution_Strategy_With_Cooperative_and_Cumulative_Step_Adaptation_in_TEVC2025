@@ -14,8 +14,9 @@ import statistics
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "results", "raw")
-OUT = os.path.join(ROOT, "results", "summary.md")
+RESULTS = os.environ.get("RESULTS", "results")
+RAW = os.path.join(ROOT, RESULTS, "raw")
+OUT = os.path.join(ROOT, RESULTS, "summary.md")
 
 # Table IV of the paper (CCSA-DES column): mean, median, std, communication amount
 PAPER_BENCH = {

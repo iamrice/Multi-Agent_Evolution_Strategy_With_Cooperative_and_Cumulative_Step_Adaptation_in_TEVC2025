@@ -6,6 +6,7 @@
 #   parallel_jobs : number of runs executed concurrently (default 4)
 #   runs          : independent runs per problem (default 25)
 # Env:    EIGEN_INC  path to the Eigen headers if they are not on the include path
+#         RESULTS    results directory (default results)
 #
 # Raw logs go to results/raw/{benchmark,wsn}/ (one file per run, same format as
 # the program's normal output). Finished runs are skipped on re-launch, so the
@@ -25,7 +26,7 @@ cd "$ROOT/main"
 g++ -std=c++11 -O2 $INC CCSA_DES.cpp ../Benchmarks/Benchmarks.cpp ../Benchmarks/WSN_Benchmarks.cpp -o ccsa_des
 g++ -std=c++11 -O2 $INC CCSA_DES_wsn.cpp ../Benchmarks/WSN_Benchmarks.cpp ../Benchmarks/Benchmarks.cpp -o ccsa_des_wsn
 
-RAW="$ROOT/results/raw"
+RAW="$ROOT/${RESULTS:-results}/raw"
 mkdir -p "$RAW/benchmark" "$RAW/wsn" "$RAW/stdout"
 
 BENCH="F1 F2 F3 F4 F5 F6 F7 F8 F9"

@@ -72,8 +72,8 @@ public:
         stopeval =   N * N; // stop after stopeval number of function evaluations
 
         // Strategy parameter setting: Selection
-        lambda =  4 + floor(3 * log(N)); // population size, offspring number
-        mu =  lambda / 2.0; // number of parents/points for recombination
+        lambda =  34; // population size, offspring number (paper, Sec. V-A); default CMA-ES rule would be 4 + floor(3 * log(N))
+        mu =  lambda / 2.0; // number of parents/points for recombination (17)
         int weight_length = floor(mu);
         weights = VectorXd::Zero(weight_length);
         for (int i = 0; i < weight_length; ++i) {

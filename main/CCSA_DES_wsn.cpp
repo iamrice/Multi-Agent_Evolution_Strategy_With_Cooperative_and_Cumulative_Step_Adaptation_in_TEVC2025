@@ -34,8 +34,8 @@ int main(int argc, char* argv[]){
     string exid;
     string log_filename;
     int max_eva;
-    int interval = 1;
-    double w1=0.9,w2=0.38,rate=0.01, local_rate = 0.001,angle = 90;
+    int interval = 5;      // communication interval M (paper, Sec. V-B)
+    double w1=0.97,w2=0.38,rate=0.01, local_rate = 0.001,angle = 90;   // w1: historical weight beta (paper, Sec. V-B)
     double lr = 1;
     double fixed_step = 1e-6;
 

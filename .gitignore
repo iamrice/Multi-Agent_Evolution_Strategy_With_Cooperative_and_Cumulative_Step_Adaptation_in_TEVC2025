@@ -1,7 +1,7 @@
 .DS_Store
 output/*
 !output/.gitkeep
-results/
+results*/
 main/ccsa_des
 main/ccsa_des_wsn
 main/test
