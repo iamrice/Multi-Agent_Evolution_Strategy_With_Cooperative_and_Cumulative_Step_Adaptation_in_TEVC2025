@@ -10,7 +10,7 @@
 When test on benchmark functions：
 ```
 cd ./main
-g++ -std=c++11 CCSA_DES.cpp ../Benchmarks/Benchmarks.cpp ../Benchmarks/WSN_Benchmarks.cpp -o test
+g++ -std=c++11 -O2 CCSA_DES.cpp ../Benchmarks/Benchmarks.cpp ../Benchmarks/WSN_Benchmarks.cpp -o test
 ./test F1 (You can replace ‘F1‘ by other functions，just refer to the file “./Benchmarks/default_config.json“)
 ```
 
@@ -18,10 +18,18 @@ When test on application problems：
 
 ```
 cd ./main
-g++ -std=c++11 CCSA_DES_wsn.cpp ../Benchmarks/WSN_Benchmarks.cpp ../Benchmarks/Benchmarks.cpp -o wsn_task
+g++ -std=c++11 -O2 CCSA_DES_wsn.cpp ../Benchmarks/WSN_Benchmarks.cpp ../Benchmarks/Benchmarks.cpp -o wsn_task
 ./wsn_task WSN_location_RSS_3d_16s_10t (You can replace it by other application problems，just refer to the file ‘./Benchmarks/default_config.json‘)
 ```
 
+Optional arguments: `./test <function> [run_idx] [seed] [output_dir]`. `run_idx` is used in the name of the log file (`output/ex01_CCSA-DES_<function>_<run_idx>`), `seed` fixes the random seed (the same seed reproduces the same run), and `output_dir` changes the log directory (default `../output`). The log file has one line per 100 iterations: global fitness, iteration, evaluations per agent, disagreement, mean step size, mean momentum norm, communication amount.
+
+To repeat all experiments of the paper (F1-F9 and the five WSN problems, 25 independent runs each) and build a summary table of the results:
+
+```
+scripts/run_all.sh 8            # 8 runs in parallel; resumable, logs go to results/raw/
+python3 scripts/summarize.py    # writes results/summary.md
+```
 
 ## Erratum (勘误)
 

@@ -16,24 +16,34 @@ long getCurrentTime()
     return tv.tv_sec * 1000 + tv.tv_usec / 1000;
 }
 int main(int argc, char* argv[]){
-    srand(getCurrentTime());
+    // Usage: ./prog <function> [run_idx] [seed] [output_dir]
+    //   run_idx    : index of this independent run, used in the log file name (default 0)
+    //   seed       : random seed (default: current time in ms)
+    //   output_dir : directory for log files (default ../output)
+    if(argc < 2){
+        cerr<<"Usage: "<<argv[0]<<" <function> [run_idx] [seed] [output_dir]"<<endl;
+        return 1;
+    }
+    string func_name = argv[1];
+    int run_idx = (argc >= 3) ? atoi(argv[2]) : 0;
+    long seed = (argc >= 4) ? atol(argv[3]) : getCurrentTime();
+    string output_dir = (argc >= 5) ? string(argv[4]) : string("../output");
+    srand(seed);   // seeds rand(), used by Eigen's Random()
+    e.seed(seed);  // seeds the normal-distribution engine in cmaes.h
 
-    int run_times = 25;
-    string func_name,exid;
+    string exid;
     string log_filename;
-    int max_eva,run_idx=0;
+    int max_eva;
     int interval = 1;
     double w1=0.9,w2=0.38,rate=0.01, local_rate = 0.001,angle = 90;
     double lr = 1;
     double fixed_step = 1e-6;
 
-    func_name = argv[argc-1];
-    
     exid = "ex02";
     max_eva = 1500000;
-    log_filename = "../output/"+exid+"_CCSA-DES_"+func_name+"_"+to_string(run_idx);
+    log_filename = output_dir+"/"+exid+"_CCSA-DES_"+func_name+"_"+to_string(run_idx);
 
-    cout<<log_filename<<endl;
+    cout<<log_filename<<" seed="<<seed<<endl;
     
     WSN_Benchmarks* pFunc = new WSN_Benchmarks(func_name);
     int nodenum = pFunc->getNodeNum();

@@ -1,0 +1,8 @@
+.DS_Store
+output/*
+!output/.gitkeep
+results/
+main/ccsa_des
+main/ccsa_des_wsn
+main/test
+main/wsn_task
